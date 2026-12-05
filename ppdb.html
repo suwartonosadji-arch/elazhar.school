@@ -12,7 +12,9 @@
   <meta property="og:title" content="PPDB 2027/2028 - SD EL-AZHAR INSAN CENDEKIA">
   <meta property="og:description" content="Mari bergabung bersama EL-AZHAR INSAN CENDEKIA. Pendaftaran siswa baru jenjang SD tahun ajaran 2027/2028.">
   <meta property="og:url" content="https://elazhar.sch.id/ppdb.html">
-  <meta name="theme-color" content="#102d50">
+  <meta name="theme-color" content="#263E96">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <style>
     :root {
@@ -46,6 +48,8 @@
     .brand-mark { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--navy); color:var(--gold); font-size:21px; }
     .brand small { display:block; font-size:10px; letter-spacing:1.3px; color:var(--muted); margin-top:4px; }
     .nav-links { display:flex; align-items:center; gap:22px; font-size:14px; font-weight:700; }
+    .nav-toggle { display:none; border:1px solid #dce2f1; background:#fff; color:var(--navy); border-radius:10px; padding:9px 12px; font-size:22px; line-height:1; cursor:pointer; }
+    .nav-links a:focus-visible, .nav-toggle:focus-visible, .btn:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
     .nav-links a:hover { color:var(--teal); }
     .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; border:0; border-radius:999px; padding:13px 21px; font-weight:800; font-size:14px; cursor:pointer; transition:.2s; }
     .btn-primary { background:var(--gold); color:#202B50; box-shadow:0 7px 18px rgba(213,169,79,.24); }
@@ -96,7 +100,12 @@
     .copyright { border-top:1px solid rgba(255,255,255,.13); margin-top:25px; padding-top:18px; font-size:12px; color:rgba(255,255,255,.55); }
     .wa-float { position:fixed; right:20px; bottom:20px; z-index:20; background:#168b59; color:white; border-radius:999px; padding:13px 18px; font-weight:800; box-shadow:0 8px 25px rgba(0,0,0,.2); }
     @media(max-width:800px) {
-      .nav-links { display:none; }
+      .nav { position:relative; flex-wrap:wrap; padding:10px 0; }
+      .nav-toggle { display:inline-flex; align-items:center; justify-content:center; }
+      .nav-links { display:none; position:absolute; top:100%; left:0; right:0; z-index:15; padding:16px; background:#fff; border:1px solid #edf0f3; border-radius:14px; box-shadow:var(--shadow); flex-direction:column; align-items:stretch; gap:0; }
+      .nav-links.is-open { display:flex; }
+      .nav-links a { display:block; padding:11px 8px; border-bottom:1px solid #edf0f3; }
+      .nav-links a:last-child { border-bottom:0; }
       .hero-inner { padding:65px 0 72px; }
       .cards { grid-template-columns:1fr 1fr; }
       .steps { grid-template-columns:1fr 1fr; }
@@ -145,10 +154,11 @@
  <div class="container nav">
       <a href="index.html" class="logo d-flex align-items-center me-auto">
         <img src="assets/img/logo.png"
-             alt="Elazhar Insan Cendekia"
+             alt="Logo EL-AZHAR INSAN CENDEKIA"
              style="height:70px;">
       </a>
-      <nav class="nav-links" aria-label="Navigasi utama">
+      <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="ppdb-navigation">☰</button>
+      <nav class="nav-links" id="ppdb-navigation" aria-label="Navigasi utama">
         <a href="#program">Program</a>
         <a href="#alur">Alur</a>
         <a href="#persyaratan">Persyaratan</a>
@@ -279,6 +289,30 @@
   </footer>
 
   <a class="wa-float" data-wa-link href="#kontak" aria-label="Chat WhatsApp admin">☏ WhatsApp</a>
+
+  <script>
+    // Navigasi responsif untuk perangkat mobile.
+    const navToggle = document.querySelector(".nav-toggle");
+    const navMenu = document.querySelector("#ppdb-navigation");
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+        navToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      navMenu.querySelectorAll("a").forEach((item) => {
+        item.addEventListener("click", () => {
+          navMenu.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.setAttribute("aria-label", "Buka menu navigasi");
+          navToggle.textContent = "☰";
+        });
+      });
+    }
+  </script>
 
   <script>
     /* =========================
